@@ -1,69 +1,160 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRightIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { practices } from "@/lib/practices";
+
+const applicationUrl = "/apply";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="mx-auto w-full max-w-3xl px-4 pt-0 pb-8 sm:px-10 sm:pt-2 sm:pb-12">
+      <article className="flex flex-col gap-8 text-base leading-6 text-muted-foreground">
+        <header className="flex flex-col gap-2">
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-primary sm:text-4xl">
+            Call for consultants: Join HGCG’s Pan-African Pool of Experts
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="font-medium text-foreground">
+            Development Defined Differently — Africa-Rooted, Globally Connected.
+          </p>
+        </header>
+
+        <Button
+          variant="secondary"
+          size="lg"
+          render={<Link href={applicationUrl} />}
+          nativeButton={false}
+          role="link"
+          className="w-fit"
+        >
+          Apply now <ArrowUpRightIcon data-icon="inline-end" />
+        </Button>
+
+        <div className="flex flex-col gap-3">
+          <p>
+            As <strong>Holton Global Consulting Group (HGCG)</strong> expands
+            its footprint across the African continent, we are inviting seasoned
+            professionals to join our{" "}
+            <strong>Pan-African Pool of Experts</strong>.
+          </p>
+          <p>
+            Founded in Africa with a global outlook, HGCG partners with
+            governments, regional bodies, UN agencies, civil society
+            organizations, and private institutions to turn high-level policy
+            into measurable impact on the ground. To meet growing demand for
+            multi-country research, advisory, and implementation assignments, we
+            are building a diverse, multidisciplinary roster of senior
+            consultants across every department and thematic pillar we operate
+            in.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <section aria-labelledby="who-heading" className="flex flex-col gap-3">
+          <h2 id="who-heading" className="text-xl font-semibold text-primary">
+            Who We Are Looking For
+          </h2>
+          <p>
+            We welcome applications from accomplished consultants with{" "}
+            <strong>6+ years of proven professional experience</strong> in any
+            of the following thematic departments and cross-cutting practices:
+          </p>
+          <ul className="list-disc [&>li+li]:mt-2 pl-5 marker:text-secondary">
+            {practices.map(({ title, description }) => (
+              <li key={title} className="pl-1">
+                <strong className="font-semibold text-foreground">
+                  {title}:
+                </strong>{" "}
+                {description}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="regions-heading"
+          className="flex flex-col gap-3"
+        >
+          <h2
+            id="regions-heading"
+            className="text-xl font-semibold text-primary"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            A Truly Pan-African Call
+          </h2>
+          <p>
+            Great development solutions demand authentic local intelligence. We
+            strongly encourage experts based in or working across{" "}
+            <strong>
+              East Africa, West Africa, Central Africa, Southern Africa, and
+              North Africa
+            </strong>
+            —including <strong>Francophone, Lusophone, and Anglophone</strong>{" "}
+            professionals—to apply. Bilingual and multilingual consultants are
+            especially encouraged.
+          </p>
+        </section>
+
+        <section
+          aria-labelledby="benefits-heading"
+          className="flex flex-col gap-3"
+        >
+          <h2
+            id="benefits-heading"
+            className="text-xl font-semibold text-primary"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Why Partner with HGCG?
+          </h2>
+          <ul className="list-disc [&>li+li]:mt-2 pl-5 marker:text-secondary">
+            <li className="pl-1">
+              Collaborate on high-impact national, regional, and multi-country
+              assignments with leading international donors, governments, and
+              institutions.
+            </li>
+            <li className="pl-1">
+              Work within an agile, multidisciplinary network guided by
+              excellence in delivery, zero-tolerance integrity, and inclusion.
+            </li>
+            <li className="pl-1">
+              Flexible, assignment-based remote and field-mission engagements
+              matched to your regional and technical strengths.
+            </li>
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="apply-heading"
+          className="flex flex-col gap-3"
+        >
+          <Separator className="mb-3" />
+          <h2 id="apply-heading" className="text-xl font-semibold text-primary">
+            How to Apply
+          </h2>
+          <p>
+            Submit your cover letter and credentials through our official
+            application link:
+          </p>
+          <Button
+            variant="secondary"
+            size="lg"
+            render={<Link href={applicationUrl} />}
+            nativeButton={false}
+            role="link"
+            className="w-fit my-3"
+          >
+            Apply now <ArrowUpRightIcon data-icon="inline-end" />
+          </Button>
+          <p>
+            Know a brilliant specialist in your network? Share this post or tag
+            them in the comments.
+          </p>
+          <p className="text-sm leading-6 text-muted-foreground">
+            #HGCG #HoltonGlobalConsultingGroup #DevelopmentDefinedDifferently
+            #AfricaConsultants #InternationalDevelopment #PanAfricanTalent
+            #LandGovernance #ClimateJustice #MEAL #Governance
+            #InclusiveEconomics #DigitalDevelopment #FrancophoneAfrica
+            #LusophoneAfrica
+          </p>
+        </section>
+      </article>
+    </main>
   );
 }

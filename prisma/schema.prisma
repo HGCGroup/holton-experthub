@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ConsultantApplication {
+  id              String   @id @default(uuid()) @db.Uuid
+  fullName        String   @map("full_name")
+  email           String   @unique
+  phone           String
+  country         String
+  yearsExperience Int      @map("years_experience")
+  practiceAreas   String[] @map("practice_areas")
+  role            String?
+  languages       String
+  coverLetter     String   @map("cover_letter")
+  cvUrl           String?  @map("cv_url")
+  resumeKey       String?  @map("resume_key")
+  consentedAt     DateTime @default(now()) @map("consented_at") @db.Timestamptz()
+  submittedAt     DateTime @default(now()) @map("submitted_at") @db.Timestamptz()
+
+  @@index([phone])
+  @@map("consultant_applications")
+}

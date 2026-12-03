@@ -34,3 +34,27 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Consultant applications
+
+Both landing-page Apply buttons open `/apply`. Submissions are validated on the
+server and saved using Prisma. An email address may submit one application.
+Applicants upload a PDF, DOC, or DOCX resume up to 5 MB. Files are stored in
+the configured S3-compatible bucket under the `expert-resumes/` prefix, and
+Prisma stores each object's key with the application.
+
+Set `DATABASE_URL`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`,
+`S3_SECRET_ACCESS_KEY`, and `S3_BUCKET` in `.env.local`, then run:
+
+```bash
+npm install
+npm run db:generate
+npm run db:migrate
+npm run dev
+```
+
+Prisma CLI commands load `.env.local` through `prisma.config.ts`. Production
+requires `DATABASE_URL` in the deployment environment and `npm run db:migrate`
+before starting the updated app. The build generates Prisma Client automatically.
+
+Run `npm test`, `npm run lint`, and `npx tsc --noEmit` to verify changes.
